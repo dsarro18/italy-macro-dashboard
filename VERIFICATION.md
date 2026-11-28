@@ -88,3 +88,23 @@ refresh success at 2026-11-28T21:18:36+00:00 (7s); failed=[]
 - Sanity ranges per series (e.g. unemployment 2–20%). An out-of-range pull is rejected, not plotted.
 - If a series fails, its last good copy is kept and marked **stale** on the dashboard. "Last successful refresh" only advances when all eight series succeed.
 - Revisions are counted: the log records how many earlier values each source changed since the last run.
+
+## 5. Automated refresh on the schedule host (GitHub Actions)
+
+The same pipeline runs unattended in `dsarro18/italy-macro-dashboard` (`.github/workflows/refresh.yml`, weekdays at 10:20 and 15:20 UTC). The first run, started manually at 21:25 UTC on 28 Nov 2026, finished in 50 s. All eight series returned `ok`, `verify.py` passed 16/16 checks, and the run committed `Scheduled refresh 2026-11-28 21:25 UTC`. GitHub Pages then redeployed the live dashboard, which now shows "Last successful refresh: 28 Nov 2026, 21:25 UTC".
+
+| Run (UTC) | Series | Status | Latest period | Latest value | New obs |
+|---|---|---|---|---|---|
+| 2026-11-28T21:25:19+00:00 | gdp | ok | 2026-Q3 | 0.0 | 0 |
+| 2026-11-28T21:25:19+00:00 | hicp | ok | 2026-10 | 5.6 | 0 |
+| 2026-11-28T21:25:19+00:00 | unemp | ok | 2026-09 | 6.3 | 0 |
+| 2026-11-28T21:25:19+00:00 | ip | ok | 2026-09 | 94.1 | 0 |
+| 2026-11-28T21:25:19+00:00 | esi | ok | 2026-11 | 96.8 | 0 |
+| 2026-11-28T21:25:19+00:00 | spread | ok | 2026-10 | 126.4 | 0 |
+| 2026-11-28T21:25:19+00:00 | eurusd | ok | 2026-11-27 | 1.0957 | 0 |
+| 2026-11-28T21:25:19+00:00 | debt | ok | 2026-Q2 | 139.9 | 0 |
+
+Screenshots: `evidence/github-actions-run.jpg` (workflow run list) and `evidence/live-dashboard.jpg` (live page after the run).
+
+- Live dashboard: https://dsarro18.github.io/italy-macro-dashboard/
+- Run history: https://github.com/dsarro18/italy-macro-dashboard/actions

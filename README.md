@@ -1,5 +1,7 @@
 # Italy Macro Monitor
 
+**Live:** https://dsarro18.github.io/italy-macro-dashboard/ · refreshed twice every weekday by GitHub Actions
+
 A self-refreshing dashboard of eight Italian macro indicators, with a forecasting layer that is refit
 every time new data are released.
 
