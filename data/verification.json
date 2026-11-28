@@ -1,0 +1,149 @@
+{
+  "checked_at": "2026-11-28T21:18:44+00:00",
+  "rows": [
+    {
+      "series": "gdp",
+      "check": "latest",
+      "period": "2026-Q3",
+      "dashboard": 0.0,
+      "independent_source": 0.0,
+      "match": true,
+      "check_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/namq_10_gdp/Q.CLV_PCH_PRE.SCA.B1GQ.IT?format=SDMX-CSV&startPeriod=2019"
+    },
+    {
+      "series": "gdp",
+      "check": "historical",
+      "period": "2019-Q1",
+      "dashboard": 0.1,
+      "independent_source": 0.1,
+      "match": true,
+      "check_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/namq_10_gdp/Q.CLV_PCH_PRE.SCA.B1GQ.IT?format=SDMX-CSV&startPeriod=2019"
+    },
+    {
+      "series": "hicp",
+      "check": "latest",
+      "period": "2026-10",
+      "dashboard": 5.6,
+      "independent_source": 5.6,
+      "match": true,
+      "check_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/prc_hicp_minr/M.RCH_A.TOTAL.IT?format=SDMX-CSV&startPeriod=2019"
+    },
+    {
+      "series": "hicp",
+      "check": "historical",
+      "period": "2019-01",
+      "dashboard": 1.0,
+      "independent_source": 1.0,
+      "match": true,
+      "check_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/prc_hicp_minr/M.RCH_A.TOTAL.IT?format=SDMX-CSV&startPeriod=2019"
+    },
+    {
+      "series": "unemp",
+      "check": "latest",
+      "period": "2026-09",
+      "dashboard": 6.3,
+      "independent_source": 6.3,
+      "match": true,
+      "check_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/une_rt_m/M.SA.TOTAL.PC_ACT.T.IT?format=SDMX-CSV&startPeriod=2019"
+    },
+    {
+      "series": "unemp",
+      "check": "historical",
+      "period": "2019-01",
+      "dashboard": 10.3,
+      "independent_source": 10.3,
+      "match": true,
+      "check_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/une_rt_m/M.SA.TOTAL.PC_ACT.T.IT?format=SDMX-CSV&startPeriod=2019"
+    },
+    {
+      "series": "ip",
+      "check": "latest",
+      "period": "2026-09",
+      "dashboard": 94.1,
+      "independent_source": 94.1,
+      "match": true,
+      "check_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/sts_inpr_m/M.PRD.B-D.SCA.I21.IT?format=SDMX-CSV&startPeriod=2019"
+    },
+    {
+      "series": "ip",
+      "check": "historical",
+      "period": "2019-01",
+      "dashboard": 100.9,
+      "independent_source": 100.9,
+      "match": true,
+      "check_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/sts_inpr_m/M.PRD.B-D.SCA.I21.IT?format=SDMX-CSV&startPeriod=2019"
+    },
+    {
+      "series": "esi",
+      "check": "latest",
+      "period": "2026-11",
+      "dashboard": 96.8,
+      "independent_source": 96.8,
+      "match": true,
+      "check_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/ei_bssi_m_r2/M.BS-ESI-I.SA.IT?format=SDMX-CSV&startPeriod=2019"
+    },
+    {
+      "series": "esi",
+      "check": "historical",
+      "period": "2019-01",
+      "dashboard": 101.9,
+      "independent_source": 101.9,
+      "match": true,
+      "check_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/ei_bssi_m_r2/M.BS-ESI-I.SA.IT?format=SDMX-CSV&startPeriod=2019"
+    },
+    {
+      "series": "spread",
+      "check": "latest",
+      "period": "2026-10",
+      "dashboard": 126.4,
+      "independent_source": 126.39999999999998,
+      "match": true,
+      "check_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/irt_lt_mcby_m/M.MCBY.IT?format=SDMX-CSV&startPeriod=2019 (IT minus DE)"
+    },
+    {
+      "series": "spread",
+      "check": "historical",
+      "period": "2019-01",
+      "dashboard": 264.0,
+      "independent_source": 264.0,
+      "match": true,
+      "check_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/irt_lt_mcby_m/M.MCBY.IT?format=SDMX-CSV&startPeriod=2019 (IT minus DE)"
+    },
+    {
+      "series": "eurusd",
+      "check": "latest",
+      "period": "2026-11-27",
+      "dashboard": 1.0957,
+      "independent_source": 1.0957,
+      "match": true,
+      "check_url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip"
+    },
+    {
+      "series": "eurusd",
+      "check": "historical",
+      "period": "2019-01-02",
+      "dashboard": 1.1397,
+      "independent_source": 1.1397,
+      "match": true,
+      "check_url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip"
+    },
+    {
+      "series": "debt",
+      "check": "latest",
+      "period": "2026-Q2",
+      "dashboard": 139.9,
+      "independent_source": 139.9,
+      "match": true,
+      "check_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/gov_10q_ggdebt/Q.GD.S13.PC_GDP.IT?format=SDMX-CSV&startPeriod=2019"
+    },
+    {
+      "series": "debt",
+      "check": "historical",
+      "period": "2019-Q1",
+      "dashboard": 136.1,
+      "independent_source": 136.1,
+      "match": true,
+      "check_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/gov_10q_ggdebt/Q.GD.S13.PC_GDP.IT?format=SDMX-CSV&startPeriod=2019"
+    }
+  ]
+}

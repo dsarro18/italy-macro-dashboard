@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Italy Macro Monitor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a central bank's monthly bulletin chart page, read like a newspaper graphics desk
+   IDEA: the finding is the title; every number carries its unit, source and date
+   PICTURE: GDP growth bars ending in a hatched nowcast bar with its 80% range
+   COLOUR and TYPE: deep green ground, lime-white, coral only for surprises; Inter Tight + Inter
+   LAYOUT: finding across the top, wide chart, ruled figure row at the foot, then cards */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a17);--ink:light-dark(#14211d,#e8efec);--mute:light-dark(#5b6b66,#9fb1ab);
+--rule:light-dark(#dfe6e3,#24332e);--c:light-dark(#00463c,#7fd1b9);--g:light-dark(#eef2f0,#1d2a26);--card:light-dark(#ffffff,#13201c);
+--coral:light-dark(#d9452e,#ff8a75);--band:#00463c;--lime:#e6f5c8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;margin:0}
+h1{font-size:clamp(28px,4vw,46px);line-height:1.05;text-wrap:balance;max-width:22ch}
+h2{font-size:24px;line-height:1.2;margin-bottom:6px}h3{font-size:18px;line-height:1.25}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--band);color:#fff}
+.top .sub{color:var(--lime);max-width:70ch;margin:12px 0 0;font-size:17px}
+.stamp{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:14px;font-size:14px;color:#cfe3dc}
+.stamp b{color:#fff;font-weight:600}
+.hero{--c:var(--lime);--g:rgba(255,255,255,.16);--mute:#b9d3ca;--ink:#fff;--card:#00463c;margin-top:22px}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hero .fig{min-height:340px}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.3);margin-top:24px}
+.tile{padding:14px 14px 6px 0;border-bottom:1px solid rgba(255,255,255,.18)}
+.tile .l{font-size:13px;color:#cfe3dc}.tile .v{font:700 clamp(22px,2.6vw,30px)/1.1 "Inter Tight",sans-serif;white-space:nowrap}
+.tile .d{font-size:13px;color:var(--lime);white-space:nowrap}
+.lead{color:var(--mute);max-width:75ch;margin:0 0 18px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:500}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.flag{color:var(--coral);font-weight:600}.ok{color:var(--mute)}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 18px}
+.ctrl button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer}
+.ctrl button[aria-pressed=true]{background:var(--c);color:var(--bg);border-color:var(--c)}
+button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.card{border:1px solid var(--rule);border-radius:10px;padding:18px 18px 12px;background:var(--card)}
+.card .val{font:700 26px/1.1 "Inter Tight",sans-serif;margin:4px 0 2px;white-space:nowrap}
+.card .val small{font:500 14px Inter,sans-serif;color:var(--mute)}
+dl{display:grid;grid-template-columns:10.5em minmax(0,1fr);gap:3px 10px;font-size:13px;margin:10px 0 0;color:var(--mute)}
+dt{font-weight:600;color:var(--ink)}dd{margin:0}
+details{margin-top:8px;font-size:14px}summary{cursor:pointer;color:var(--mute);min-height:32px}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;border-radius:6px;white-space:nowrap;opacity:0;transition:opacity .12s;z-index:3}
+.tick{font-size:12px;fill:var(--mute)}.gl{stroke:var(--g);stroke-width:1}.zl{stroke:var(--mute);stroke-width:1}
+.ln{fill:none;stroke:var(--c);stroke-width:2;stroke-linejoin:round}.bar{fill:var(--c)}
+.fcl{fill:none;stroke:var(--c);stroke-width:2;stroke-dasharray:5 4}.fcb{fill:var(--c);opacity:.16}
+.fbar{fill:url(#hatch);stroke:var(--c);stroke-width:1.5}.whisk{stroke:var(--c);stroke-width:1.5}
+.cross{stroke:var(--mute);stroke-width:1}.dot{fill:var(--c);stroke:var(--card);stroke-width:2}
+.reflab{font-size:12px;fill:var(--mute);stroke:var(--card);stroke-width:4px;paint-order:stroke;stroke-linejoin:round}
+.scroll{overflow-x:auto}.small{font-size:13px;color:var(--mute)}
+@media(max-width:900px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}dl{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.tip{transition:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+<header class="band top"><div class="wrap">
+<h1 id="title">__TITLE__</h1><p class="sub" id="sub"></p>
+<div class="stamp" id="stamp"></div>
+<div class="hero"><div class="small" style="color:#cfe3dc">Real GDP, % change on previous quarter, seasonally adjusted, since 2022 · hatched bar = nowcast with 80% range · source: ISTAT via Eurostat</div><div class="fig" id="hero"></div></div>
+<div class="figs" id="tiles"></div>
+</div></header>
+
+<section class="band"><div class="wrap">
+<h2>Release monitor</h2>
+<p class="lead">Each latest release compared with what the model forecast one step earlier, using only data available before that release. A coral verdict means the outcome fell outside the model's 80% band: news the model did not anticipate.</p>
+<div class="scroll"><table class="stack" id="surprise"><thead><tr><th>Indicator</th><th>Release</th><th class="n">Actual</th><th class="n">Model expected</th><th class="n">Surprise</th><th>Verdict</th></tr></thead><tbody></tbody></table></div>
+<h2 style="margin-top:34px">Forecasts</h2>
+<p class="lead">Refit from scratch on every refresh. Point forecast with 80% interval in brackets.</p>
+<div class="scroll"><table class="stack" id="fctab"><thead><tr><th>Indicator</th><th>Model</th><th class="n">Next</th><th class="n">+1</th><th class="n">+2</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Indicators</h2>
+<p class="lead">Hover or tap a chart for values. Dashed lines and shaded fans are model forecasts, not data.</p>
+<div class="ctrl" role="group" aria-label="Sample period" id="ctrl"></div>
+<div class="grid" id="cards"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>How good are the models?</h2>
+<p class="lead">Root mean squared error of one-step-ahead forecasts over the most recent releases (expanding window, refit at each step), against a naive forecast that the next value equals the last. A ratio under 1 means the model beats "no change".</p>
+<div class="scroll"><table class="stack" id="bt"><thead><tr><th>Indicator</th><th>Specification</th><th class="n">Window</th><th class="n">Model RMSE</th><th class="n">Naive RMSE</th><th class="n">Ratio</th></tr></thead><tbody></tbody></table></div>
+<p class="small" style="margin-top:12px">These are reduced-form statistical models: they extrapolate the data's own dynamics and cannot anticipate shocks such as energy prices or policy changes. Use them as a baseline to measure news against, not as a structural forecast.</p>
+<h2 style="margin-top:34px">Refresh log</h2>
+<p class="lead">Written by the pipeline on every scheduled run. "New obs" counts periods that did not exist on the previous run; "revised" counts earlier values the source changed.</p>
+<div class="scroll"><table id="log"><thead><tr><th>Run (UTC)</th><th>Series</th><th>Status</th><th>Latest period</th><th class="n">Obs</th><th class="n">New obs</th><th class="n">Revised</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+<script>
+{
+const D=__DATA__;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MON='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+const lab=p=>p.includes('-Q')?`Q${p.slice(-1)} ${p.slice(0,4)}`:(p.length===7?`${MON[+p.slice(5,7)-1]} ${p.slice(0,4)}`:`${+p.slice(8)} ${MON[+p.slice(5,7)-1]} ${p.slice(0,4)}`);
+const xn=p=>{const y=+p.slice(0,4);if(p.includes('-Q'))return y+(+p.slice(-1)-1)/4+.125;const m=+p.slice(5,7);return p.length===7?y+(m-1)/12+1/24:y+(m-1)/12+(+p.slice(8)-1)/365};
+const UNIT={gdp:'%',hicp:'%',unemp:'%',ip:'',esi:'',spread:' bp',eurusd:'',debt:'%'};
+const CHG={gdp:'pt',hicp:'pt',unemp:'pt',ip:'',esi:'',spread:' bp',eurusd:'',debt:'pt'};
+const REF={gdp:[0,''],hicp:[2,'ECB target 2%'],esi:[100,'long-run average'],ip:[100,'2021 = 100']};
+const S=Object.fromEntries(D.series.map(s=>[s.id,s]));
+const fmt=(v,d)=>v==null?'–':(+v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const sg=(v,d)=>(v>0?'+':v<0?'−':'±')+fmt(Math.abs(v),d);
+const when=iso=>{if(!iso)return'never';const t=new Date(iso);const o={dateStyle:'medium',timeStyle:'short'};
+ return `${t.toLocaleString('en-GB',{...o,timeZone:'UTC'})} UTC · ${t.toLocaleString('en-GB',{...o,timeZone:'Europe/Rome'})} Rome`};
+const m=D.meta;
+document.getElementById('sub').textContent=D.sub;
+document.getElementById('stamp').innerHTML=`<span>Last successful refresh: <b>${esc(when(m.last_successful_refresh))}</b></span><span>Last attempt: ${esc(m.status)}${m.failed_series&&m.failed_series.length?' – failed: '+esc(m.failed_series.join(', ')):''}</span><span>Latest observation dates are shown on each indicator.</span>`;
+
+/* tiles */
+document.getElementById('tiles').innerHTML=D.series.map(s=>{const n=s.v.length,v=s.v[n-1];
+ let d=s.id==='eurusd'?null:v-s.v[n-2];
+ if(s.id==='eurusd'){const i=s.p.findIndex(p=>p>=String(+s.latest.slice(0,4)-1)+s.latest.slice(4));d=i>=0?100*(v/s.v[i]-1):null}
+ const dtx=d==null?'':(s.id==='eurusd'?`${sg(d,1)}% vs a year ago`:`${sg(d,s.dec)}${CHG[s.id]} vs prior`);
+ return `<div class="tile"><div class="l">${esc(s.title)}</div><div class="v">${esc(fmt(v,s.dec)+UNIT[s.id])}</div><div class="d">${esc(dtx)}</div><div class="l">${esc(s.latestLabel)}${s.stale?' · stale':''}</div></div>`}).join('');
+
+/* tables */
+const NAMES={gdp:'Real GDP growth',hicp:'HICP inflation',unemp:'Unemployment rate',spread:'BTP-Bund spread'};
+const DEC={gdp:1,hicp:1,unemp:1,spread:0};const U2={gdp:'%',hicp:'%',unemp:'%',spread:' bp'};
+document.querySelector('#surprise tbody').innerHTML=Object.entries(D.fc).map(([k,f])=>{const s=f.surprise;const out=s.flag.startsWith('outside');
+ return `<tr><td>${esc(NAMES[k])}</td><td>${esc(lab(s.period))}</td><td class="n">${esc(fmt(s.actual,DEC[k])+U2[k])}</td><td class="n">${esc(fmt(s.expected,DEC[k])+U2[k])}</td><td class="n">${esc(sg(s.diff,DEC[k])+U2[k])}</td><td class="${out?'flag':'ok'}">${out?'Surprise ('+(s.diff>0?'higher':'lower')+')':'In line'} · z ${esc(sg(s.z,1))}</td></tr>`}).join('');
+document.querySelector('#fctab tbody').innerHTML=Object.entries(D.fc).map(([k,f])=>{const c=[0,1,2].map(i=>{const x=f.forecast[i];return x?`${esc(lab(x.period))}: <b>${esc(fmt(x.point,DEC[k]))}</b> <span class="small">[${esc(fmt(x.lo,DEC[k]))}, ${esc(fmt(x.hi,DEC[k]))}]</span>`:'–'});
+ return `<tr><td>${esc(NAMES[k])} (${esc(U2[k].trim())})</td><td class="small">${esc(f.model.split(';')[0].split(', fit')[0])}</td><td class="n">${c[0]}</td><td class="n">${c[1]}</td><td class="n">${c[2]}</td></tr>`}).join('');
+document.querySelector('#bt tbody').innerHTML=Object.entries(D.fc).map(([k,f])=>{const b=f.backtest,r=f.rmse_model/f.rmse_naive;
+ return `<tr><td>${esc(NAMES[k])}</td><td class="small">${esc(f.model)}${f.r2!=null?esc(` · R² ${f.r2}, n=${f.nobs}`):''}</td><td class="n">${esc(lab(b[0].period))}–${esc(lab(b[b.length-1].period))}</td><td class="n">${esc(fmt(f.rmse_model,DEC[k]+2))}</td><td class="n">${esc(fmt(f.rmse_naive,DEC[k]+2))}</td><td class="n ${r<1?'':'small'}">${esc(fmt(r,2))}</td></tr>`}).join('');
+const lastRun=D.log.length?D.log[D.log.length-1].run_utc:null;
+document.querySelector('#log tbody').innerHTML=D.log.slice().reverse().map(r=>`<tr><td style="white-space:nowrap">${esc(String(r.run_utc).replace('T',' ').slice(0,19))}</td><td>${esc(r.series)}</td><td class="${r.status==='ok'?'':'flag'}">${esc(r.status)}${r.error?' – '+esc(r.error):''}</td><td>${esc(r.latest_period)}</td><td class="n">${esc(r.n_obs)}</td><td class="n">${esc(r.new_obs)}</td><td class="n">${esc(r.revised_obs)}</td></tr>`).join('');
+
+/* charts */
+function ticks(lo,hi,n){const raw=(hi-lo)/n,p=10**Math.floor(Math.log10(raw)),e=raw/p,st=(e>=7.5?10:e>=3.5?5:e>=1.5?2:1)*p;const a=[];for(let v=Math.ceil(lo/st)*st;v<=hi+st*1e-9;v+=st)a.push(+v.toFixed(10));return a}
+function chart(el,s,o){
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');el.appendChild(svg);
+ const tip=document.createElement('div');tip.className='tip';el.appendChild(tip);
+ const f=o.fc||[];
+ const draw=()=>{const W=el.clientWidth,H=el.clientHeight;if(!W)return;const narrow=W<520;
+  const L=narrow?36:46,R=12,T=14,B=26;
+  let pts=s.p.map((p,i)=>({p,x:xn(p),v:s.v[i]}));
+  const xmax0=pts[pts.length-1].x;const from=o.from!=null?o.from:(state.range==='all'?-Infinity:xmax0-state.range);
+  pts=pts.filter(q=>q.x>=from);
+  const fp=f.map(q=>({p:q.period,x:xn(q.period),v:q.point,lo:q.lo,hi:q.hi,fc:1}));
+  const all=pts.concat(fp);const x0=pts[0].x,x1=all[all.length-1].x;
+  let lo=Math.min(...all.map(q=>q.lo??q.v)),hi=Math.max(...all.map(q=>q.hi??q.v));
+  const ref=REF[s.id];if(ref&&(ref[0]>=lo-(hi-lo)*.4&&ref[0]<=hi+(hi-lo)*.4)){lo=Math.min(lo,ref[0]);hi=Math.max(hi,ref[0])}
+  if(o.bars){lo=Math.min(lo,0);hi=Math.max(hi,0)}const pad=(hi-lo)*.08||1;lo-=pad;hi+=pad;
+  const bw=o.bars?Math.max(2,(W-L-R)/(all.length)*.62):0;
+  const X=x=>L+bw/2+(x-x0)/((x1-x0)||1)*(W-L-R-bw),Y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
+  let g=`<defs><pattern id="hatch-${s.id}${o.tag||''}" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2" height="5" style="fill:var(--c)"/></pattern></defs>`;
+  for(const t of ticks(lo,hi,narrow?4:5))g+=`<line class="gl" x1="${L}" x2="${W-R}" y1="${Y(t)}" y2="${Y(t)}"/><text class="tick" x="${L-6}" y="${Y(t)+4}" text-anchor="end">${esc(fmt(t,Math.abs(t)<10&&t%1?(s.id==='eurusd'?2:1):0))}</text>`;
+  const span=x1-x0,yst=span>12?(narrow?4:2):span>5?(narrow?2:1):1;
+  for(let y=Math.ceil(x0);y<=x1;y++)if(y%yst===0)g+=`<text class="tick" x="${X(y)}" y="${H-6}" text-anchor="middle">${y}</text>`;
+  if(ref&&ref[0]>lo&&ref[0]<hi){g+=`<line class="zl" x1="${L}" x2="${W-R}" y1="${Y(ref[0])}" y2="${Y(ref[0])}"/>`;if(ref[1]&&!narrow)g+=`<text class="reflab" x="${L+6}" y="${Y(ref[0])-5}">${esc(ref[1])}</text>`}
+  if(o.bars){for(const q of pts){const y0=Y(0),y1=Y(q.v);g+=`<rect class="bar" x="${X(q.x)-bw/2}" y="${Math.min(y0,y1)}" width="${bw}" height="${Math.max(1,Math.abs(y1-y0))}" rx="${Math.min(2,bw/3)}"/>`}
+   for(const q of fp){const y0=Y(0),y1=Y(q.v);g+=`<line class="whisk" x1="${X(q.x)}" x2="${X(q.x)}" y1="${Y(q.lo)}" y2="${Y(q.hi)}"/><line class="whisk" x1="${X(q.x)-bw/3}" x2="${X(q.x)+bw/3}" y1="${Y(q.lo)}" y2="${Y(q.lo)}"/><line class="whisk" x1="${X(q.x)-bw/3}" x2="${X(q.x)+bw/3}" y1="${Y(q.hi)}" y2="${Y(q.hi)}"/><rect x="${X(q.x)-bw/2}" y="${Math.min(y0,y1)}" width="${bw}" height="${Math.max(2,Math.abs(y1-y0))}" style="fill:url(#hatch-${s.id}${o.tag||''});stroke:var(--c);stroke-width:1.5"/>`}}
+  else{let vis=pts;const k=Math.ceil(pts.length/(W*1.5));if(k>1)vis=pts.filter((q,i)=>i%k===0||i===pts.length-1);
+   g+=`<path class="ln" d="${vis.map((q,i)=>(i?'L':'M')+X(q.x).toFixed(1)+' '+Y(q.v).toFixed(1)).join('')}"/>`;
+   if(fp.length){const a=pts[pts.length-1];const band=[{x:a.x,v:a.v,lo:a.v,hi:a.v}].concat(fp);
+    g+=`<path class="fcb" d="${band.map((q,i)=>(i?'L':'M')+X(q.x)+' '+Y(q.hi)).join('')}${band.slice().reverse().map(q=>'L'+X(q.x)+' '+Y(q.lo)).join('')}Z"/><path class="fcl" d="${band.map((q,i)=>(i?'L':'M')+X(q.x)+' '+Y(q.v)).join('')}"/>`}}
+  g+=`<line class="cross" id="cx" y1="${T}" y2="${H-B}" style="opacity:0"/><circle class="dot" r="4.5" style="opacity:0"/><rect x="${L}" y="0" width="${W-L-R}" height="${H}" fill="transparent"/>`;
+  svg.innerHTML=g;
+  const cx=svg.querySelector('.cross'),dot=svg.querySelector('.dot'),hit=svg.lastElementChild;
+  const move=e=>{const r=svg.getBoundingClientRect(),mx=e.clientX-r.left;let best=all[0];for(const q of all)if(Math.abs(X(q.x)-mx)<Math.abs(X(best.x)-mx))best=q;
+   const px=X(best.x),py=Y(best.v);cx.setAttribute('x1',px);cx.setAttribute('x2',px);cx.style.opacity=1;dot.setAttribute('cx',px);dot.setAttribute('cy',py);dot.style.opacity=1;
+   let t=`${lab(best.p)}: ${fmt(best.v,s.dec)}${UNIT[s.id]}`;
+   if(best.fc)t=`${lab(best.p)} forecast: ${fmt(best.v,s.dec)}${UNIT[s.id]} (80%: ${fmt(best.lo,s.dec)} to ${fmt(best.hi,s.dec)})`;
+   else if(s.id==='ip'){const i=s.p.indexOf(best.p);if(i>=12)t+=` · y/y ${sg(100*(s.v[i]/s.v[i-12]-1),1)}%`}
+   tip.textContent=t;tip.style.opacity=1;const tw=tip.offsetWidth;tip.style.left=Math.max(0,Math.min(W-tw,px-tw/2))+'px';tip.style.top=Math.max(0,py-40)+'px'};
+  hit.addEventListener('pointermove',move);hit.addEventListener('pointerdown',move);
+  hit.addEventListener('pointerleave',()=>{cx.style.opacity=0;dot.style.opacity=0;tip.style.opacity=0})};
+ const ro=new ResizeObserver(draw);ro.observe(el);charts.push(draw);
+}
+const state={range:'all'},charts=[];
+const RANGES=[['all','Since 2010'],[10,'10 years'],[5,'5 years'],[2,'2 years']];
+const ctrl=document.getElementById('ctrl');
+ctrl.innerHTML=RANGES.map(([v,t])=>`<button type="button" data-r="${v}" aria-pressed="${v==='all'}">${t}</button>`).join('');
+ctrl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;state.range=b.dataset.r==='all'?'all':+b.dataset.r;
+ for(const x of ctrl.children)x.setAttribute('aria-pressed',x===b);charts.forEach(d=>d())});
+document.getElementById('cards').innerHTML=D.series.map(s=>{const n=s.v.length;
+ const rows=s.p.slice(-12).map((p,i)=>`<tr><td>${esc(lab(p))}</td><td class="n">${esc(fmt(s.v[n-12+i],s.dec))}</td></tr>`).reverse().join('');
+ return `<article class="card"><h3>${esc(s.title)}</h3><div class="val">${esc(fmt(s.v[n-1],s.dec)+UNIT[s.id])} <small>${esc(s.latestLabel)}</small></div>
+ <div class="fig" id="c-${esc(s.id)}"></div>
+ <dl><dt>Units</dt><dd>${esc(s.unit)}</dd><dt>Frequency</dt><dd>${esc(s.freq)}</dd><dt>Latest observation</dt><dd>${esc(s.latestLabel)}${s.stale?' (stale: last pull failed)':''}</dd>
+ <dt>Source</dt><dd><a href="${esc(s.url)}">${esc(s.source)}</a>${s.sourceUpdated?` · dataset updated ${esc(String(s.sourceUpdated).slice(0,10))}`:''}</dd><dt>Transformation</dt><dd>${esc(s.transform)}</dd></dl>
+ <details><summary>Last 12 observations</summary><table><tbody>${rows}</tbody></table></details></article>`}).join('');
+for(const s of D.series)chart(document.getElementById('c-'+s.id),s,{bars:s.id==='gdp',fc:D.fc[s.id]?D.fc[s.id].forecast:null});
+chart(document.getElementById('hero'),S.gdp,{bars:true,from:2022,fc:D.fc.gdp?D.fc.gdp.forecast:null,tag:'h'});
+}
+</script></body></html>
