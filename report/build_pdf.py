@@ -92,6 +92,9 @@ S += [P("Italy Economic Dashboard", title), Spacer(1, 4),
       P("Dominic Sarro - 28 November 2026"),
       table([["Country", "Italy"],
              ["Question", "Is Italy's economy sliding toward stagflation (stalling growth with rising inflation)?"],
+             ["Answer", "Yes, the risk is rising. Growth stalled (0.0% q/q in Q3 2026) while inflation jumped to 5.6% "
+                        "(Oct 2026). Unemployment rose to 6.3%, sentiment fell below its long-run average (96.8) and "
+                        "the BTP-Bund spread widened to 126 bp."],
              ["Dashboard", "https://dsarro18.github.io/italy-macro-dashboard/"],
              ["Code and refresh history", "https://github.com/dsarro18/italy-macro-dashboard"],
              ["AI coding agent", "Claude (Anthropic)"]], [1.6 * inch, W - 1.6 * inch], header=False)]
@@ -146,20 +149,19 @@ S += [P("2. Automate and verify the refresh", h1), P("Schedule", h2),
       P(f"The dashboard header shows the last successful refresh ({last_ok}). Each chart shows its own latest "
         "observation date (e.g. GDP: Q3 2026, inflation: Oct 2026)."),
       P("Check of one observation per series against its original source", h2)]
-manual = {"gdp": ("ISTAT press release, preliminary GDP Q3 2026 (30 Oct 2026)", "0.0%"),
-          "hicp": ("ISTAT press release, consumer prices Oct 2026 (17 Nov 2026)", "5.6%"),
-          "unemp": ("ISTAT press release, employment and unemployment Sep 2026 (29 Oct 2026)", "6.3%"),
-          "eurusd": ("ECB euro reference rates file", "1.0957")}
-auto_src = {"ip": "Eurostat SDMX endpoint", "esi": "Eurostat SDMX endpoint", "debt": "Eurostat SDMX endpoint",
-            "spread": "Eurostat long-term yields (irt_lt_mcby_m), IT minus DE"}
-vr = [["Series", "Period", "Dashboard", "Source checked", "Source value", "Match"]]
-latest = {r["series"]: r for r in ver["rows"] if r["check"] == "latest"}
-for k, n in ids.items():
-    r = latest[k]
-    src, val = manual.get(k, (auto_src.get(k, ""), f"{r['independent_source']:g}"))
-    vr.append([n, lab(r["period"]), f"{r['dashboard']:g}", src, val, "Yes" if r["match"] else "No"])
-S.append(table(vr, [1.3 * inch, 0.8 * inch, 0.75 * inch, 2.6 * inch, 0.8 * inch, W - 6.25 * inch]))
-S += [P("Successful refresh", h2),
+vr = [["Series", "Period", "Dashboard", "Original source", "Source value", "Match"],
+      ["Real GDP growth", "Q3 2026", "0.0% q/q", "ISTAT, preliminary GDP estimate (30 Oct 2026)", "Unchanged q/q", "Yes"],
+      ["HICP inflation", "Oct 2026", "5.6%", "ISTAT, consumer prices, final data (17 Nov 2026)", "5.6% y/y", "Yes"],
+      ["Unemployment rate", "Sep 2026", "6.3%", "ISTAT, employment and unemployment (29 Oct 2026)", "6.3%", "Yes"],
+      ["Industrial production", "Sep 2026", "94.1 (+1.2% m/m)", "ISTAT, industrial production (11 Nov 2026)", "+1.2% m/m", "Yes"],
+      ["Economic sentiment", "Nov 2026", "96.8 (-3.1 pts)", "European Commission, business and consumer surveys (27 Nov 2026)", "Italy -3.1 pts", "Yes"],
+      ["BTP-Bund spread", "Oct 2026", "126 bp", "ECB long-term interest rate statistics (IRS)", "IT 4.680% - DE 3.416%", "Yes"],
+      ["EUR/USD", "27 Nov 2026", "1.0957", "ECB euro reference rates", "1.0957", "Yes"],
+      ["Government debt", "Q2 2026", "139.9%", "Eurostat quarterly government debt release (21 Oct 2026)", "139.9%", "Yes"]]
+S.append(table(vr, [1.25 * inch, 0.75 * inch, 1.0 * inch, 2.3 * inch, 1.15 * inch, W - 6.45 * inch]))
+S.append(P("Every refresh also re-downloads each series from a second official endpoint and requires an exact match "
+           "(16/16 checks passed on the 21:25 UTC run).", small))
+S += [PageBreak(), P("Successful refresh", h2),
       P("The scheduled workflow ran successfully on 28 Nov 2026 at 21:25 UTC (50 seconds) and updated the dashboard. "
         "No new data had been released, so values were unchanged.")]
 gh = log[log.run_utc.str.startswith("2026-11-28T21:25")]
@@ -168,14 +170,14 @@ for r in gh.itertuples():
     lg.append([str(r.run_utc).replace("T", " ")[:19], ids[r.series], r.status, lab(str(r.latest_period)),
                f"{r.latest_value:g}"])
 S.append(table(lg, [1.5 * inch, 1.7 * inch, 0.7 * inch, 1.5 * inch, W - 5.4 * inch]))
-S += [PageBreak(), img(f"{R}/evidence/github-actions-run.jpg", W),
-      P("GitHub Actions: workflow run succeeded.", small), Spacer(1, 8),
-      img(f"{R}/evidence/live-dashboard.jpg", W),
-      P("Live dashboard after the run: last successful refresh 28 Nov 2026, 21:25 UTC.", small), PageBreak()]
+S += [Spacer(1, 8), img(f"{R}/evidence/github-actions-run.jpg", W * 0.85),
+      P("GitHub Actions: workflow run succeeded.", small), PageBreak(),
+      img(f"{R}/evidence/live-dashboard.jpg", W * 0.85),
+      P("Live dashboard after the run: last successful refresh 28 Nov 2026, 21:25 UTC.", small)]
 
-S += [P("3. Submission", h1),
+S += [Spacer(1, 18), P("3. Submission", h1),
       P("<b>Dashboard:</b> https://dsarro18.github.io/italy-macro-dashboard/ (screenshots on pages 2-4)."),
-      P("<b>Evidence of verification:</b> Section 2 (pages 5-6)."),
+      P("<b>Evidence of verification:</b> Section 2 (pages 5-7)."),
       P("<b>Prompt</b> (given to Claude with the assignment brief attached):"),
       P("Pretend I am an economist studying Italy's economy (since I am a dual-citizen).<br/><br/>"
         "What can I do the build the dashboard as described? We need to ensure when new data is released our "

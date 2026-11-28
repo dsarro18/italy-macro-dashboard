@@ -47,7 +47,11 @@ How it works: `refresh.py` downloads every series from the Eurostat JSON-stat AP
 | Real GDP growth | Q3 2026 | 0.0% q/q | ISTAT, *Stima preliminare del Pil – III trimestre 2026* (30 Oct 2026), istat.it/comunicato-stampa/stima-preliminare-del-pil-iii-trimestre-2026/ | unchanged on previous quarter ("sostanziale stazionarietà") | yes |
 | HICP inflation | Oct 2026 | 5.6% y/y | ISTAT, *Prezzi al consumo – dati definitivi, ottobre 2026* (17 Nov 2026) | IPCA +5.6% y/y, +1.2% m/m | yes |
 | Unemployment rate | Sep 2026 | 6.3% | ISTAT, *Occupati e disoccupati – settembre 2026* (29 Oct 2026) | 6.3%, stable | yes |
+| Industrial production | Sep 2026 | 94.1 (+1.2% m/m vs 93.0) | ISTAT, *Produzione industriale – settembre 2026* (11 Nov 2026) | +1.2% m/m | yes |
+| Economic sentiment | Nov 2026 | 96.8 (−3.1 pts vs Oct) | European Commission business and consumer survey results (27 Nov 2026) | Italy −3.1 pts | yes |
+| BTP–Bund spread | Oct 2026 | 126.4 bp | ECB long-term interest rate statistics (IRS), the original publisher | IT 4.680% − DE 3.416% | yes |
 | EUR/USD | 27 Nov 2026 | 1.0957 | ECB euro reference rates (eurofxref-hist.zip) | 1.0957 | yes |
+| Government debt | Q2 2026 | 139.9% | Eurostat quarterly government debt release (21 Oct 2026) | 139.9% | yes |
 
 Note: ISTAT's headline national CPI (NIC) for October was 5.5%. The dashboard uses the **harmonised** index (HICP/IPCA, 5.6%) because it is comparable across the euro area and is what the ECB targets.
 
