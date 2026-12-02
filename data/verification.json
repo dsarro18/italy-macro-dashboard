@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-01T05:54:44+00:00",
+  "checked_at": "2026-12-02T08:03:50+00:00",
   "rows": [
     {
       "series": "gdp",
       "check": "latest",
       "period": "2026-Q3",
-      "dashboard": 0.0,
-      "independent_source": 0.0,
+      "dashboard": 0.1,
+      "independent_source": 0.1,
       "match": true,
       "check_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/namq_10_gdp/Q.CLV_PCH_PRE.SCA.B1GQ.IT?format=SDMX-CSV&startPeriod=2019"
     },
@@ -22,7 +22,7 @@
     {
       "series": "hicp",
       "check": "latest",
-      "period": "2026-10",
+      "period": "2026-11",
       "dashboard": 5.6,
       "independent_source": 5.6,
       "match": true,
@@ -112,9 +112,9 @@
     {
       "series": "eurusd",
       "check": "latest",
-      "period": "2026-11-30",
-      "dashboard": 1.0894,
-      "independent_source": 1.0894,
+      "period": "2026-12-01",
+      "dashboard": 1.0907,
+      "independent_source": 1.0907,
       "match": true,
       "check_url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip"
     },

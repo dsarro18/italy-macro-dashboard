@@ -1,10 +1,10 @@
-# Automated cross-check (2026-12-01T05:54:44+00:00)
+# Automated cross-check (2026-12-02T08:03:50+00:00)
 
 | Series | Check | Period | Dashboard | Independent source | Match |
 |---|---|---|---|---|---|
-| gdp | latest | 2026-Q3 | 0 | 0 | yes |
+| gdp | latest | 2026-Q3 | 0.1 | 0.1 | yes |
 | gdp | historical | 2019-Q1 | 0.1 | 0.1 | yes |
-| hicp | latest | 2026-10 | 5.6 | 5.6 | yes |
+| hicp | latest | 2026-11 | 5.6 | 5.6 | yes |
 | hicp | historical | 2019-01 | 1 | 1 | yes |
 | unemp | latest | 2026-09 | 6.3 | 6.3 | yes |
 | unemp | historical | 2019-01 | 10.3 | 10.3 | yes |
@@ -14,7 +14,7 @@
 | esi | historical | 2019-01 | 101.9 | 101.9 | yes |
 | spread | latest | 2026-10 | 126.4 | 126.4 | yes |
 | spread | historical | 2019-01 | 264 | 264 | yes |
-| eurusd | latest | 2026-11-30 | 1.0894 | 1.0894 | yes |
+| eurusd | latest | 2026-12-01 | 1.0907 | 1.0907 | yes |
 | eurusd | historical | 2019-01-02 | 1.1397 | 1.1397 | yes |
 | debt | latest | 2026-Q2 | 139.9 | 139.9 | yes |
 | debt | historical | 2019-Q1 | 136.1 | 136.1 | yes |
