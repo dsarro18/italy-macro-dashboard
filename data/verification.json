@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-02T08:03:50+00:00",
+  "checked_at": "2026-12-02T13:10:00+00:00",
   "rows": [
     {
       "series": "gdp",
@@ -40,9 +40,9 @@
     {
       "series": "unemp",
       "check": "latest",
-      "period": "2026-09",
-      "dashboard": 6.3,
-      "independent_source": 6.3,
+      "period": "2026-10",
+      "dashboard": 6.5,
+      "independent_source": 6.5,
       "match": true,
       "check_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/une_rt_m/M.SA.TOTAL.PC_ACT.T.IT?format=SDMX-CSV&startPeriod=2019"
     },

@@ -1,4 +1,4 @@
-# Automated cross-check (2026-12-02T08:03:50+00:00)
+# Automated cross-check (2026-12-02T13:10:00+00:00)
 
 | Series | Check | Period | Dashboard | Independent source | Match |
 |---|---|---|---|---|---|
@@ -6,7 +6,7 @@
 | gdp | historical | 2019-Q1 | 0.1 | 0.1 | yes |
 | hicp | latest | 2026-11 | 5.6 | 5.6 | yes |
 | hicp | historical | 2019-01 | 1 | 1 | yes |
-| unemp | latest | 2026-09 | 6.3 | 6.3 | yes |
+| unemp | latest | 2026-10 | 6.5 | 6.5 | yes |
 | unemp | historical | 2019-01 | 10.3 | 10.3 | yes |
 | ip | latest | 2026-09 | 94.1 | 94.1 | yes |
 | ip | historical | 2019-01 | 100.9 | 100.9 | yes |
