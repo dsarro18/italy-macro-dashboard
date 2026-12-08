@@ -1,4 +1,4 @@
-# Automated cross-check (2026-12-07T23:54:02+00:00)
+# Automated cross-check (2026-12-08T04:29:19+00:00)
 
 | Series | Check | Period | Dashboard | Independent source | Match |
 |---|---|---|---|---|---|
