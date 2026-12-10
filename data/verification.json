@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-09T01:22:19+00:00",
+  "checked_at": "2026-12-10T00:57:49+00:00",
   "rows": [
     {
       "series": "gdp",
@@ -112,9 +112,9 @@
     {
       "series": "eurusd",
       "check": "latest",
-      "period": "2026-12-08",
-      "dashboard": 1.0846,
-      "independent_source": 1.0846,
+      "period": "2026-12-09",
+      "dashboard": 1.088,
+      "independent_source": 1.088,
       "match": true,
       "check_url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip"
     },

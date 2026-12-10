@@ -1,6 +1,6 @@
 {
-  "last_refresh_attempt": "2026-12-09T01:22:12+00:00",
-  "last_successful_refresh": "2026-12-09T01:22:12+00:00",
+  "last_refresh_attempt": "2026-12-10T00:57:38+00:00",
+  "last_successful_refresh": "2026-12-10T00:57:38+00:00",
   "status": "success",
   "failed_series": [],
   "series": {
@@ -8,9 +8,9 @@
       "latest_period": "2026-Q3",
       "latest_value": 0.1,
       "n_obs": 67,
-      "source_updated": "2026-12-07T23:00:00+0100",
+      "source_updated": "2026-12-09T23:00:00+0100",
       "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/namq_10_gdp?geo=IT&unit=CLV_PCH_PRE&s_adj=SCA&na_item=B1GQ&sinceTimePeriod=2010-Q1",
-      "fetched_at": "2026-12-09T01:21:11+00:00"
+      "fetched_at": "2026-12-10T00:57:26+00:00"
     },
     "hicp": {
       "latest_period": "2026-11",
@@ -18,7 +18,7 @@
       "n_obs": 203,
       "source_updated": "2026-12-01T11:00:00+0100",
       "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?geo=IT&unit=RCH_A&coicop18=TOTAL&sinceTimePeriod=2010-01",
-      "fetched_at": "2026-12-09T01:21:11+00:00"
+      "fetched_at": "2026-12-10T00:57:26+00:00"
     },
     "unemp": {
       "latest_period": "2026-10",
@@ -26,15 +26,15 @@
       "n_obs": 202,
       "source_updated": "2026-12-02T11:00:00+0100",
       "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_m?geo=IT&s_adj=SA&age=TOTAL&sex=T&unit=PC_ACT&sinceTimePeriod=2010-01",
-      "fetched_at": "2026-12-09T01:21:11+00:00"
+      "fetched_at": "2026-12-10T00:57:26+00:00"
     },
     "ip": {
       "latest_period": "2026-09",
       "latest_value": 94.1,
       "n_obs": 201,
-      "source_updated": "2026-12-08T11:00:00+0100",
+      "source_updated": "2026-12-09T11:00:00+0100",
       "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inpr_m?geo=IT&s_adj=SCA&nace_r2=B-D&unit=I21&sinceTimePeriod=2010-01",
-      "fetched_at": "2026-12-09T01:21:11+00:00"
+      "fetched_at": "2026-12-10T00:57:26+00:00"
     },
     "esi": {
       "latest_period": "2026-11",
@@ -42,7 +42,7 @@
       "n_obs": 202,
       "source_updated": "2026-11-27T11:00:00+0100",
       "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ei_bssi_m_r2?geo=IT&indic=BS-ESI-I&s_adj=SA&sinceTimePeriod=2010-01",
-      "fetched_at": "2026-12-09T01:21:11+00:00"
+      "fetched_at": "2026-12-10T00:57:26+00:00"
     },
     "spread": {
       "latest_period": "2026-10",
@@ -50,15 +50,15 @@
       "n_obs": 202,
       "source_updated": null,
       "api_url": "https://data-api.ecb.europa.eu/service/data/IRS/M.IT.L.L40.CI.0000.EUR.N.Z?startPeriod=2010-01-01&format=csvdata minus https://data-api.ecb.europa.eu/service/data/IRS/M.DE.L.L40.CI.0000.EUR.N.Z?startPeriod=2010-01-01&format=csvdata",
-      "fetched_at": "2026-12-09T01:21:11+00:00"
+      "fetched_at": "2026-12-10T00:57:26+00:00"
     },
     "eurusd": {
-      "latest_period": "2026-12-08",
-      "latest_value": 1.0846,
-      "n_obs": 4337,
+      "latest_period": "2026-12-09",
+      "latest_value": 1.088,
+      "n_obs": 4338,
       "source_updated": null,
       "api_url": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?startPeriod=2010-01-01&format=csvdata",
-      "fetched_at": "2026-12-09T01:21:11+00:00"
+      "fetched_at": "2026-12-10T00:57:26+00:00"
     },
     "debt": {
       "latest_period": "2026-Q2",
@@ -66,7 +66,7 @@
       "n_obs": 66,
       "source_updated": "2026-11-12T23:00:00+0100",
       "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10q_ggdebt?geo=IT&unit=PC_GDP&sector=S13&na_item=GD&sinceTimePeriod=2010-Q1",
-      "fetched_at": "2026-12-09T01:21:11+00:00"
+      "fetched_at": "2026-12-10T00:57:26+00:00"
     }
   }
 }
