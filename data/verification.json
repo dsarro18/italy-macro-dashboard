@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-10T05:49:48+00:00",
+  "checked_at": "2026-12-12T03:27:24+00:00",
   "rows": [
     {
       "series": "gdp",
@@ -58,9 +58,9 @@
     {
       "series": "ip",
       "check": "latest",
-      "period": "2026-09",
-      "dashboard": 94.1,
-      "independent_source": 94.1,
+      "period": "2026-10",
+      "dashboard": 94.4,
+      "independent_source": 94.4,
       "match": true,
       "check_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/sts_inpr_m/M.PRD.B-D.SCA.I21.IT?format=SDMX-CSV&startPeriod=2019"
     },
@@ -94,9 +94,9 @@
     {
       "series": "spread",
       "check": "latest",
-      "period": "2026-10",
-      "dashboard": 126.4,
-      "independent_source": 126.39999999999998,
+      "period": "2026-11",
+      "dashboard": 120.4,
+      "independent_source": 120.39999999999998,
       "match": true,
       "check_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/irt_lt_mcby_m/M.MCBY.IT?format=SDMX-CSV&startPeriod=2019 (IT minus DE)"
     },
@@ -112,9 +112,9 @@
     {
       "series": "eurusd",
       "check": "latest",
-      "period": "2026-12-09",
-      "dashboard": 1.088,
-      "independent_source": 1.088,
+      "period": "2026-12-11",
+      "dashboard": 1.082,
+      "independent_source": 1.082,
       "match": true,
       "check_url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip"
     },

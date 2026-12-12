@@ -1,4 +1,4 @@
-# Automated cross-check (2026-12-10T05:49:48+00:00)
+# Automated cross-check (2026-12-12T03:27:24+00:00)
 
 | Series | Check | Period | Dashboard | Independent source | Match |
 |---|---|---|---|---|---|
@@ -8,13 +8,13 @@
 | hicp | historical | 2019-01 | 1 | 1 | yes |
 | unemp | latest | 2026-10 | 6.5 | 6.5 | yes |
 | unemp | historical | 2019-01 | 10.3 | 10.3 | yes |
-| ip | latest | 2026-09 | 94.1 | 94.1 | yes |
+| ip | latest | 2026-10 | 94.4 | 94.4 | yes |
 | ip | historical | 2019-01 | 100.9 | 100.9 | yes |
 | esi | latest | 2026-11 | 96.8 | 96.8 | yes |
 | esi | historical | 2019-01 | 101.9 | 101.9 | yes |
-| spread | latest | 2026-10 | 126.4 | 126.4 | yes |
+| spread | latest | 2026-11 | 120.4 | 120.4 | yes |
 | spread | historical | 2019-01 | 264 | 264 | yes |
-| eurusd | latest | 2026-12-09 | 1.088 | 1.088 | yes |
+| eurusd | latest | 2026-12-11 | 1.082 | 1.082 | yes |
 | eurusd | historical | 2019-01-02 | 1.1397 | 1.1397 | yes |
 | debt | latest | 2026-Q2 | 139.9 | 139.9 | yes |
 | debt | historical | 2019-Q1 | 136.1 | 136.1 | yes |
