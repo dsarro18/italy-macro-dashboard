@@ -1,4 +1,4 @@
-# Automated cross-check (2026-12-23T20:47:10+00:00)
+# Automated cross-check (2026-12-24T17:19:59+00:00)
 
 | Series | Check | Period | Dashboard | Independent source | Match |
 |---|---|---|---|---|---|
@@ -14,7 +14,7 @@
 | esi | historical | 2019-01 | 101.9 | 101.9 | yes |
 | spread | latest | 2026-11 | 120.4 | 120.4 | yes |
 | spread | historical | 2019-01 | 264 | 264 | yes |
-| eurusd | latest | 2026-12-23 | 1.0678 | 1.0678 | yes |
+| eurusd | latest | 2026-12-24 | 1.0695 | 1.0695 | yes |
 | eurusd | historical | 2019-01-02 | 1.1397 | 1.1397 | yes |
 | debt | latest | 2026-Q2 | 139.9 | 139.9 | yes |
 | debt | historical | 2019-Q1 | 136.1 | 136.1 | yes |
